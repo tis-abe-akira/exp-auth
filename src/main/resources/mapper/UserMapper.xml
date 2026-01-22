@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.expauth.mapper.UserMapper">
+    
+    <resultMap id="UserResultMap" type="com.example.expauth.domain.User">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="role" column="role" 
+                typeHandler="org.apache.ibatis.type.EnumTypeHandler"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+    
+    <select id="findByUserId" resultMap="UserResultMap">
+        SELECT id, user_id, username, role, created_at
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+    
+    <select id="findGroupIdsByUserId" resultType="java.lang.Long">
+        SELECT group_id
+        FROM user_groups
+        WHERE user_id = #{userId}
+    </select>
+    
+    <select id="findRepositoryIdsByUserId" resultType="java.lang.Long">
+        SELECT repository_id
+        FROM user_repositories
+        WHERE user_id = #{userId}
+    </select>
+    
+    <select id="findAll" resultMap="UserResultMap">
+        SELECT id, user_id, username, role, created_at
+        FROM users
+        ORDER BY id
+    </select>
+    
+</mapper>
